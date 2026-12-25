@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="/pet-lab/pet-engine.js"></script><script src="/pet-lab/habitat.js"></script><script src="stage.js"></script>
+<script>
+const fail = e => fetch('/error', { method: 'POST', body: String(e && e.stack || e) }); addEventListener('error', e => fail(e.error || e.message));
+const s = document.createElement('script'); s.src = new URLSearchParams(location.search).get('reel') + '.js';
+s.onload = async () => { try { const c = document.getElementById('c'); if (REEL.size) [c.width, c.height] = REEL.size; const x = c.getContext('2d'); await document.fonts.ready;
+  for (;;) { const n = +await (await fetch('/next')).text(); if (n < 0) break; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; if (REEL.ready) await REEL.ready(n); REEL.draw(x, n / 30);
+    const b = await new Promise(r => c.toBlob(r, 'image/jpeg', .94)); await fetch('/frame?n=' + n, { method: 'POST', body: b }); } } catch (e) { fail(e); } };
+document.body.append(s);
+</script>

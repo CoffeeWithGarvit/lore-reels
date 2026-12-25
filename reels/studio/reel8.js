@@ -1,0 +1,14 @@
+/* "you can just talk to it": River finds the dictate button, Pebble regrets it, a pigeon goes upstairs. */
+(function (root) {
+  const DURATION = 33.0; if (typeof module !== 'undefined' && module.exports) { module.exports = { DURATION }; return; }
+  const g = new XMLHttpRequest(); g.open('GET', 'duo.js', false); g.send(); (0, eval)(g.responseText + ';self.Duo = Duo');
+  const A = [240, 1664, 5.2], B = [840, 1664, 5.0], a = (f, t, h, r) => [f, t, 's', ...A, h, ...(r ? [r] : [])], b = (f, t, h) => [f, t, 's', ...B, h];
+  root.REEL = Duo({ name: 'reel8', DURATION, title: ["you don't have to type.", 'you can just talk.'], tag: 'a journaling app where your pet grows', free: 24.05, end: 24.1, land: 24.6, lore: 24.75, play: 27.7,
+    pills: [[.4, 5.0, '3:15pm · stairs'], [5.4, 14.7, '3:16pm · still talking'], [14.95, 17.6, 'banana'], [18.0, 23.9, '3:20pm · zero typing']], cards: [],
+    pets: [
+      { id: 'pigeon', seed: 6, face: -1, beat: 7, tint: '#fff', stages: [[0, 3]], hops: [[-1, -1, 's', 1250, 1500, 3.3, 0], [9.9, 10.3, 's', 1000, 1290, 3.3, 90], [10.75, 11.05, 's', 930, 1120, 3.3, 90], [11.25, 11.55, 's', 1010, 960, 3.3, 90], [11.75, 12.05, 's', 940, 800, 3.3, 90], [12.25, 12.6, 's', 1010, 650, 3.3, 90], [12.9, 13.5, 's', 1300, 420, 3.3, 160], [23, 23.01, 's', 1300, 1795, 3.9, 0], [30.7, 31.25, 's', 900, 1795, 3.9, 140], [31.7, 31.95, 's', 900, 1795, 3.9, 40]], mood: [[0, 'look'], [11.0, 'proud'], [30.6, 'look'], [31.3, 'curious'], [32.3, 'look']] },
+      { id: 'river', seed: 2, face: 1, beat: 9.6, tint: '#e6faf3', hops: [a(-1, -1, 0), a(.4, .75, 190), a(2.0, 2.3, 130), a(5.15, 5.5, 230), a(6.75, 7.0, 80), a(8.3, 8.6, 120), a(9.5, 9.8, 150), a(11.7, 12.05, 130), a(14.8, 15.2, 340, 1), a(17.9, 18.2, 160), a(19.2, 19.55, 200), a(20.6, 20.9, 110), [24.0, 24.65, 's', 424, 908, 4.7, 330], [29.1, 29.4, 's', 424, 908, 4.7, 90], [31.5, 31.85, 's', 424, 908, 4.7, 130]],
+        mood: [[0, 'excited'], [1.5, 'curious'], [2.1, 'excited'], [3.4, 'joyful'], [5.2, 'curious'], [6.7, 'excited'], [8.4, 'joyful'], [9.6, 'curious'], [11.1, 'excited'], [12.8, 'look'], [14.2, 'curious'], [14.8, 'excited'], [16.1, 'joyful'], [17.4, 'look'], [18.1, 'excited'], [19.3, 'proud'], [21.6, 'joyful'], [24.1, 'wave'], [25.5, 'look'], [27.6, 'joyful'], [29.1, 'curious'], [31.0, 'look'], [31.5, 'excited']], bursts: [[15.1, 16, ['star', 'leaf'], 250]] },
+      { id: 'pebble', seed: 4, face: -1, beat: 5.2, tint: '#eef6ff', hops: [b(-1, -1, 0), b(3.35, 3.6, 50), b(12.8, 13.05, 50), b(16.0, 16.2, 40), b(22.7, 22.95, 90), [24.05, 24.8, 's', 656, 908, 4.7, 300], [27.6, 27.9, 's', 656, 908, 4.7, 60]],
+        mood: [[0, 'look'], [3.3, 'shy'], [5.2, 'look'], [7.5, 'calm'], [10.4, 'curious'], [12.8, 'look'], [14.9, 'curious'], [16.0, 'look'], [17.5, 'calm'], [19, 'look'], [21.5, 'calm'], [22.7, 'proud'], [24.2, 'look'], [26, 'calm'], [27.6, 'joyful'], [29.3, 'look'], [31.4, 'proud']] }] });
+})(typeof self !== 'undefined' ? self : this);
