@@ -1,0 +1,107 @@
+# Makes the reel named in reels/queue.txt ("reel8 lore-reel-8-just-talk.mp4"): app screens, phone shots, pets, sound, checks. The video lands under Releases.
+name: make reel
+run-name: make reel ${{ inputs.reel || 'from queue.txt' }}
+on:
+  push: { paths: [reels/queue.txt] }
+  workflow_dispatch:
+    inputs:
+      reel: { description: "reel8", required: true, type: string }
+      out: { description: "lore-reel-8-just-talk.mp4", required: true, type: string }
+permissions: { contents: read }
+concurrency: { group: "reel-${{ inputs.reel || github.sha }}" }
+defaults: { run: { shell: bash } }
+env: { PYTHONUTF8: "1" }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: { reel: "${{ steps.p.outputs.reel }}", out: "${{ steps.p.outputs.out }}", dur: "${{ steps.p.outputs.dur }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env: { IN_REEL: "${{ inputs.reel }}", IN_OUT: "${{ inputs.out }}" }
+        run: |
+          if [ -n "$IN_REEL" ]; then R=$IN_REEL; O=$IN_OUT; else read -r R O < <(tr -d '\r' < reels/queue.txt); fi
+          [[ "$R" =~ ^reel[0-9]+$ && "$O" =~ ^[a-z0-9-]+\.mp4$ ]] || { echo "bad name: $R $O"; exit 1; }
+          D=$(jq .dur "reels/studio/$R-shots.json"); echo "$R $O $D"; printf 'reel=%s\nout=%s\ndur=%s\n' "$R" "$O" "$D" >> "$GITHUB_OUTPUT"
+
+  screen:                                   # what the phone shows
+    needs: plan
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env: { REEL: "${{ needs.plan.outputs.reel }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet imageio-ffmpeg
+      - run: cd reels/studio && node render.mjs "$REEL-app" video | tee log.txt && grep -q '^done' log.txt
+      - run: |
+          FF=$(python -c "import imageio_ffmpeg as f; print(f.get_ffmpeg_exe().replace(chr(92), '/'))"); cd reels/work
+          "$FF" -v error -y -framerate 30 -i "$REEL-app/frames/%05d.jpg" -c:v libx264 -preset veryfast -crf 10 -g 15 -pix_fmt yuv420p "$REEL/screen.mp4"
+      - uses: actions/upload-artifact@v4
+        with: { name: screen, path: "reels/work/${{ needs.plan.outputs.reel }}/screen.mp4", retention-days: 1, compression-level: 0, if-no-files-found: error }
+
+  phone:                                    # the tilted phone in its blurred room
+    needs: [plan, screen]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy: { matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    env: { REEL: "${{ needs.plan.outputs.reel }}", PART: "${{ matrix.part }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { name: screen, path: "reels/work/${{ needs.plan.outputs.reel }}" }
+      - run: pip install --quiet opencv-python-headless numpy imageio-ffmpeg
+      - run: python reels/studio/phone3d.py plates "$PART/8"
+      - run: |
+          FF=$(python -c "import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())"); mkdir out; cd "reels/work/$REEL"; first=$(ls plates | sed -n '1s/.jpg//p')
+          "$FF" -v error -framerate 30 -start_number $((10#$first)) -i plates/%05d.jpg -c:v libx264 -preset veryfast -crf 8 -pix_fmt yuv420p "$GITHUB_WORKSPACE/out/$first.mp4"
+          if [ "$PART" = 0 ]; then cp geo.json "$GITHUB_WORKSPACE/out/"; fi
+      - uses: actions/upload-artifact@v4
+        with: { name: "phone-${{ matrix.part }}", path: out, retention-days: 1, compression-level: 0, if-no-files-found: error }
+
+  pets:                                     # pets, bubbles, title, ending (Windows for its fonts)
+    needs: [plan, phone]
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy: { matrix: { part: [0, 1, 2, 3, 4, 5] } }
+    env: { REEL: "${{ needs.plan.outputs.reel }}", DUR: "${{ needs.plan.outputs.dur }}", PART: "${{ matrix.part }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "phone-*", merge-multiple: true, path: parts }
+      - run: pip install --quiet imageio-ffmpeg
+      - run: |
+          FF=$(python -c "import imageio_ffmpeg as f; print(f.get_ffmpeg_exe().replace(chr(92), '/'))"); W="reels/work/$REEL"; mkdir -p "$W/plates"; cp parts/geo.json "$W/"
+          for f in parts/*.mp4; do n=$(basename "$f" .mp4); "$FF" -v error -i "$f" -start_number $((10#$n)) -q:v 1 -qmin 1 "$W/plates/%05d.jpg"; done; ls "$W/plates" | wc -l
+          RANGE=$(python -c "import os; n=round(float(os.environ['DUR'])*30); i=int(os.environ['PART']); print(f'{n*i//6/30:.4f}-{n*(i+1)//6/30:.4f}')"); echo "seconds $RANGE"
+          cd reels/studio && node render.mjs "$REEL" video "$RANGE" | tee log.txt && grep -q '^done' log.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "pets-${{ matrix.part }}", path: "reels/work/${{ needs.plan.outputs.reel }}/frames", retention-days: 1, compression-level: 0, if-no-files-found: error }
+
+  join:                                     # sound, the finished video, the checks
+    needs: [plan, pets]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: { contents: write }
+    env: { REEL: "${{ needs.plan.outputs.reel }}", OUT: "${{ needs.plan.outputs.out }}", DUR: "${{ needs.plan.outputs.dur }}", GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "pets-*", merge-multiple: true, path: frames }
+      - run: (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) > /dev/null & pip install --quiet numpy faster-whisper & wait; ffmpeg -version | sed -n 1p
+      - run: |
+          N=$(python -c "import os; print(round(float(os.environ['DUR'])*30))"); [ "$(ls frames | wc -l)" = "$N" ] || { echo "frames missing: $(ls frames | wc -l) of $N"; exit 1; }
+          (cd reels/studio && python duo_sound.py "$REEL" "../work/$REEL/mix.wav")
+          ffmpeg -v error -y -framerate 30 -i frames/%05d.jpg -i "reels/work/$REEL/mix.wav" -af "loudnorm=I=-15:TP=-2:LRA=11,aresample=192000,alimiter=limit=0.72:level=disabled,aresample=48000" -c:v libx264 -preset medium -crf 18 -maxrate 6000k -bufsize 12000k -pix_fmt yuv420p -color_range tv -c:a aac -b:a 192k -ar 48000 -t "$DUR" -movflags +faststart "$OUT"
+      - run: |
+          { ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration -of csv=p=0 "$OUT"; ls -l "$OUT" | awk '{print $5, "bytes"}'
+            ffmpeg -hide_banner -i "$OUT" -af ebur128=peak=true -vf freezedetect=n=-60dB:d=0.4 -f null - 2>&1 | grep -E "^ +(I|Peak):|freeze"; python reels/studio/hear.py "$OUT" | sed -n 1p; } | tee checks.txt
+          ffmpeg -v error -y -i "$OUT" -vf "fps=40/$DUR,scale=190:-1,tile=10x4" -frames:v 1 -update 1 check.jpg
+          cat checks.txt >> "$GITHUB_STEP_SUMMARY"
+      - run: |
+          gh release delete "$REEL" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$REEL" "$OUT" checks.txt check.jpg --target "$GITHUB_SHA" --title "$OUT" --notes-file checks.txt
