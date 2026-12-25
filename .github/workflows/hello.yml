@@ -11,10 +11,16 @@ permissions:
 
 jobs:
   hello:
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
     steps:
-      - name: Print machine and tool info
+      - name: Print machine and tool info (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
         run: |
           echo "CPUs: $(nproc)"
           free -h
@@ -30,3 +36,46 @@ jobs:
           show node --version
           show python3 --version
           show google-chrome --version
+
+      - name: Print machine, tool and font info (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $os = Get-CimInstance Win32_OperatingSystem
+          "OS: $($os.Caption) $($os.Version)"
+          "CPUs: $([Environment]::ProcessorCount)"
+          "Memory: {0:N1} GiB total, {1:N1} GiB free" -f ($os.TotalVisibleMemorySize / 1MB), ($os.FreePhysicalMemory / 1MB)
+          Get-CimInstance Win32_LogicalDisk -Filter "DriveType=3" | ForEach-Object {
+            "Disk {0} {1:N1} GiB free of {2:N1} GiB" -f $_.DeviceID, ($_.FreeSpace / 1GB), ($_.Size / 1GB)
+          }
+          function Show-Tool($name, $flag) {
+            if (Get-Command $name -ErrorAction SilentlyContinue) {
+              "${name}: $(& $name $flag 2>&1 | Select-Object -First 1)"
+            } else { "${name}: missing" }
+          }
+          Show-Tool ffmpeg -version
+          Show-Tool node --version
+          Show-Tool python --version
+          $chrome = "$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
+                    "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe" |
+            Where-Object { Test-Path $_ } | Select-Object -First 1
+          if ($chrome) { "chrome: $((Get-Item $chrome).VersionInfo.ProductVersion) at $chrome" } else { "chrome: missing" }
+          Add-Type -AssemblyName System.Drawing
+          $families = [System.Drawing.Text.InstalledFontCollection]::new().Families.Name
+          foreach ($f in 'Segoe Print', 'Sitka Banner', 'Sitka Text', 'Segoe UI', 'Segoe UI Emoji') {
+            "Font ${f}: $(if ($families -contains $f) { 'found' } else { 'missing' })"
+          }
+          "Installed Segoe/Sitka families: $(($families | Where-Object { $_ -match '^(segoe|sitka)' }) -join ', ')"
+          "Font files:"
+          Get-ChildItem C:\Windows\Fonts -File | Where-Object { $_.Name -match '^(segoe|sitka)' } | ForEach-Object Name
+          exit 0
+
+      - name: Write a tiny file
+        shell: bash
+        run: echo "hello from ${{ matrix.os }}" > hello.txt
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: hello-${{ matrix.os }}
+          path: hello.txt
+          retention-days: 1
