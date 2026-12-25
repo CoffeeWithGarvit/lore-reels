@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 5
     outputs: { reel: "${{ steps.p.outputs.reel }}", out: "${{ steps.p.outputs.out }}", dur: "${{ steps.p.outputs.dur }}" }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: p
         env: { IN_REEL: "${{ inputs.reel }}", IN_OUT: "${{ inputs.out }}" }
         run: |
@@ -31,13 +31,13 @@ jobs:
     timeout-minutes: 15
     env: { REEL: "${{ needs.plan.outputs.reel }}" }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: pip install --quiet imageio-ffmpeg
       - run: cd reels/studio && node render.mjs "$REEL-app" video | tee log.txt && grep -q '^done' log.txt
       - run: |
           FF=$(python -c "import imageio_ffmpeg as f; print(f.get_ffmpeg_exe().replace(chr(92), '/'))"); cd reels/work
           "$FF" -v error -y -framerate 30 -i "$REEL-app/frames/%05d.jpg" -c:v libx264 -preset veryfast -crf 10 -g 15 -pix_fmt yuv420p "$REEL/screen.mp4"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: screen, path: "reels/work/${{ needs.plan.outputs.reel }}/screen.mp4", retention-days: 1, compression-level: 0, if-no-files-found: error }
 
   phone:                                    # the tilted phone in its blurred room
@@ -47,10 +47,10 @@ jobs:
     strategy: { matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7] } }
     env: { REEL: "${{ needs.plan.outputs.reel }}", PART: "${{ matrix.part }}" }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { name: screen, path: "reels/work/${{ needs.plan.outputs.reel }}" }
       - run: pip install --quiet opencv-python-headless numpy imageio-ffmpeg
       - run: python reels/studio/phone3d.py plates "$PART/8"
@@ -58,7 +58,7 @@ jobs:
           FF=$(python -c "import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())"); mkdir out; cd "reels/work/$REEL"; first=$(ls plates | sed -n '1s/.jpg//p')
           "$FF" -v error -framerate 30 -start_number $((10#$first)) -i plates/%05d.jpg -c:v libx264 -preset veryfast -crf 8 -pix_fmt yuv420p "$GITHUB_WORKSPACE/out/$first.mp4"
           if [ "$PART" = 0 ]; then cp geo.json "$GITHUB_WORKSPACE/out/"; fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: "phone-${{ matrix.part }}", path: out, retention-days: 1, compression-level: 0, if-no-files-found: error }
 
   pets:                                     # pets, bubbles, title, ending (Windows for its fonts)
@@ -68,8 +68,8 @@ jobs:
     strategy: { matrix: { part: [0, 1, 2, 3, 4, 5] } }
     env: { REEL: "${{ needs.plan.outputs.reel }}", DUR: "${{ needs.plan.outputs.dur }}", PART: "${{ matrix.part }}" }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with: { pattern: "phone-*", merge-multiple: true, path: parts }
       - run: pip install --quiet imageio-ffmpeg
       - run: |
@@ -77,7 +77,7 @@ jobs:
           for f in parts/*.mp4; do n=$(basename "$f" .mp4); "$FF" -v error -i "$f" -start_number $((10#$n)) -q:v 1 -qmin 1 "$W/plates/%05d.jpg"; done; ls "$W/plates" | wc -l
           RANGE=$(python -c "import os; n=round(float(os.environ['DUR'])*30); i=int(os.environ['PART']); print(f'{n*i//6/30:.4f}-{n*(i+1)//6/30:.4f}')"); echo "seconds $RANGE"
           cd reels/studio && node render.mjs "$REEL" video "$RANGE" | tee log.txt && grep -q '^done' log.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: "pets-${{ matrix.part }}", path: "reels/work/${{ needs.plan.outputs.reel }}/frames", retention-days: 1, compression-level: 0, if-no-files-found: error }
 
   join:                                     # sound, the finished video, the checks
@@ -87,10 +87,10 @@ jobs:
     permissions: { contents: write }
     env: { REEL: "${{ needs.plan.outputs.reel }}", OUT: "${{ needs.plan.outputs.out }}", DUR: "${{ needs.plan.outputs.dur }}", GH_TOKEN: "${{ github.token }}" }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { pattern: "pets-*", merge-multiple: true, path: frames }
       - run: (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) > /dev/null & pip install --quiet numpy faster-whisper & wait; ffmpeg -version | sed -n 1p
       - run: |
