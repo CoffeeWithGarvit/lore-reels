@@ -1,0 +1,32 @@
+name: hello
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/hello.yml
+
+permissions:
+  contents: read
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Print machine and tool info
+        run: |
+          echo "CPUs: $(nproc)"
+          free -h
+          df -h /
+          show() {
+            if command -v "$1" >/dev/null 2>&1; then
+              echo "$1: $("$@" 2>&1 | sed -n 1p)"
+            else
+              echo "$1: missing"
+            fi
+          }
+          show ffmpeg -version
+          show node --version
+          show python3 --version
+          show google-chrome --version
