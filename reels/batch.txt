@@ -1,12 +1,5 @@
-reel105 lore-reel-105-could-have-been-an-email.mp4
-reel106 lore-reel-106-five-more-minutes.mp4
-reel107 lore-reel-107-your-plant-is-fine.mp4
-reel108 lore-reel-108-tuesday-in-a-box.mp4
-reel109 lore-reel-109-the-winner-is-you.mp4
-reel110 lore-reel-110-eighty-four-messages.mp4
-reel111 lore-reel-111-the-wave-wasnt-for-you.mp4
-reel112 lore-reel-112-say-it-quietly.mp4
-reel113 lore-reel-113-where-are-your-keys.mp4
-reel114 lore-reel-114-the-museum-of-your-week.mp4
-reel115 lore-reel-115-just-here-for-the-pond.mp4
-reel116 lore-reel-116-goodnight-everyone.mp4
+reel100 lore-reel-100-a-cat-came-to-look.mp4
+reel38 lore-reel-38-the-pigeon-from-the-stairs.mp4
+reel49 lore-reel-49-3am-otter-thoughts.mp4
+reel76 lore-reel-76-oops-the-bus.mp4
+reel92 lore-reel-92-too-good-to-keep.mp4
