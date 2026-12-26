@@ -1,0 +1,6 @@
+/* What the phone shows in reel93. Made by direct.py: change the plan, not this file. */
+(function (root) {
+  const DURATION = 25.66; if (typeof module !== 'undefined' && module.exports) { module.exports = { DURATION }; return; }
+  const g = new XMLHttpRequest(); g.open('GET', 'app.js', false); g.send(); (0, eval)(g.responseText + ';self.App = App');
+  root.REEL = App({"scenes": [{"at": 0, "screen": "write", "title": [[-3, -2, "Slow walk"]], "type": [[-3, -2, "Went the long way home. The light was nice on the water."]], "label": [0.3, "Bright"]}, {"at": 1.16, "screen": "mood", "picks": [[0, "Bright"], [11.78, "Calm"]], "rows": 2, "scroll": 560, "slide": 1}, {"at": 13.02, "screen": "home", "kind": "calm", "hour": 18, "date": "Monday, December 28", "pet": "Cappi · Young", "toGrow": 3, "bar": 0.5, "pages": [{"title": "Slow walk", "time": "Today, 6:40 PM", "text": "Went the long way home. The light was nice on the water.", "new": 13.42}, {"title": "The good soup", "time": "Mon, 7:15 PM", "text": "It was quite good soup."}, {"title": "Coffee with Sam", "time": "Sun, 11:05 AM", "text": "Two hours. Felt like ten minutes."}], "scroll": [[0, 1000]], "slide": 1}]});
+})(typeof self !== 'undefined' ? self : this);

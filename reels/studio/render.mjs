@@ -1,9 +1,9 @@
 // Renders a reel page frame by frame in headless Chrome.  node render.mjs <reel> stills 1.2,5,9   |   node render.mjs <reel> video
-import http from 'http'; import fs from 'fs'; import os from 'os'; import path from 'path'; import { spawn } from 'child_process'; import { fileURLToPath } from 'url'; import { createRequire } from 'module';
+import http from 'http'; import fs from 'fs'; import os from 'os'; import path from 'path'; import { spawn } from 'child_process'; import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url)), root = path.resolve(here, '../..'), [, , reel, mode, list] = process.argv;
 const FPS = 30, WORKERS = mode === 'video' ? 3 : 1, out = path.join(here, '../work', reel, mode === 'video' ? 'frames' : 'stills');
-const { DURATION } = createRequire(import.meta.url)('./' + reel + '.js');
-const chrome = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const { DURATION } = (await import('file://' + path.join(here, reel + '.js').replace(/\\/g, '/'))).default;
+const chrome = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 if (!(mode === 'video' && list)) fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
 const frames = mode === 'video' && list ? list.split(',').flatMap(r => { const [a, b] = r.split('-').map(v => Math.round(v * FPS)); return Array.from({ length: b - a }, (_, i) => a + i); }) /* only these seconds, e.g. 3-4.5,9-10 */ : mode === 'video' ? Array.from({ length: Math.round(DURATION * FPS) }, (_, i) => i) : list.split(',').map(t => Math.round(+t * FPS));
 let next = 0, done = 0, t0 = Date.now(); const kids = [], temps = [];

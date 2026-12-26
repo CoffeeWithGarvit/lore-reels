@@ -1,0 +1,6 @@
+/* What the phone shows in reel73. Made by direct.py: change the plan, not this file. */
+(function (root) {
+  const DURATION = 23.62; if (typeof module !== 'undefined' && module.exports) { module.exports = { DURATION }; return; }
+  const g = new XMLHttpRequest(); g.open('GET', 'app.js', false); g.send(); (0, eval)(g.responseText + ';self.App = App');
+  root.REEL = App({"scenes": [{"at": 0, "screen": "detail", "title": "Ten seconds", "date": "Tuesday, Dec 29, 2026 · 4:10 pm", "mood": "Calm", "mediaFirst": 1, "media": [{"photo": "rain", "video": 1}], "body": "Rain on the window, and someone dropping a spoon. Nothing else happened. It was lovely.", "scroll": [[0, 190]]}, {"at": 5.57, "screen": "rich", "title": [[-3, -2, "Ten seconds"]], "type": [[7.86, 9.809999999999999, "Rain on the window, and someone dropping a spoon."]], "picTap": 6.02, "media": [{"at": 6.42, "photo": "rain", "video": 1}], "label": [9.61, "Calm"], "slide": 1}, {"at": 9.56, "screen": "detail", "title": "Ten seconds", "date": "Tuesday, Dec 29, 2026 · 4:10 pm", "mood": "Calm", "mediaFirst": 1, "media": [{"photo": "rain", "video": 1}], "body": "Rain on the window, and someone dropping a spoon. Nothing else happened. It was lovely.", "scroll": [[0, 190]], "slide": 1}]});
+})(typeof self !== 'undefined' ? self : this);

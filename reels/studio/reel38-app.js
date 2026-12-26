@@ -1,0 +1,6 @@
+/* What the phone shows in reel38. Made by direct.py: change the plan, not this file. */
+(function (root) {
+  const DURATION = 25.71; if (typeof module !== 'undefined' && module.exports) { module.exports = { DURATION }; return; }
+  const g = new XMLHttpRequest(); g.open('GET', 'app.js', false); g.send(); (0, eval)(g.responseText + ';self.App = App');
+  root.REEL = App({"scenes": [{"at": 0, "screen": "write", "title": [[-2, -1, "The stairs"]], "type": [], "dictate": {"from": 8.76, "to": 12.96, "words": [[9.96, 10.56, "Day one. "], [10.56, 11.36, "Up the stairs. "], [11.36, 11.96, "Day two. "], [11.96, 12.71, "Down the stairs."]]}}, {"at": 15.059999999999999, "screen": "home", "kind": "tangled", "hour": 15, "date": "Tuesday, December 29", "pet": "River · Whelp", "toGrow": 4, "bar": 0.4, "pages": [{"title": "The stairs", "time": "Today, 3:20 PM", "text": "Day one. Up the stairs. Day two. Down the stairs.", "new": 15.46}, {"title": "The lift was broken", "time": "Yesterday, 6:05 PM", "text": "So I took the stairs. There was a pigeon."}, {"title": "Nine thoughts", "time": "Sun, 1:15 PM", "text": "Three of them were soup."}], "scroll": [[0, 1000]], "slide": 1}]});
+})(typeof self !== 'undefined' ? self : this);

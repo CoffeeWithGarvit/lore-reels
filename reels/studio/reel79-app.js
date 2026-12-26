@@ -1,0 +1,6 @@
+/* What the phone shows in reel79. Made by direct.py: change the plan, not this file. */
+(function (root) {
+  const DURATION = 25.92; if (typeof module !== 'undefined' && module.exports) { module.exports = { DURATION }; return; }
+  const g = new XMLHttpRequest(); g.open('GET', 'app.js', false); g.send(); (0, eval)(g.responseText + ';self.App = App');
+  root.REEL = App({"scenes": [{"at": 0, "screen": "detail", "title": "The sandwich", "date": "Wednesday, Mar 04, 2026 · 12:40 pm", "mood": "Bright", "body": "It had the good mustard. Ate it on the step, in the sun, and told nobody.", "scroll": [[0, 0], [2.97, 330]]}, {"at": 7.96, "screen": "settings", "see": [[0, "Make a PDF book"]], "glow": [[8.26, "Make a PDF book"]], "dialog": {"at": 9.31, "kind": "pdf", "tap": 10.66, "pick": "This year"}, "slide": 1}, {"at": 10.66, "screen": "book", "title": "2026", "sub": "a year of small pages", "head": "Your book is ready", "open": 11.56, "pages": [["MARCH 4 · 12:40 PM", "The sandwich", "It had the good mustard. Ate it on the step, in the sun, and told nobody.", "Bright"], ["MARCH 9 · 6:15 PM", "Rain", "Stood at the window until it stopped. It took a while. That was fine.", "Calm"]], "slide": 1}]});
+})(typeof self !== 'undefined' ? self : this);

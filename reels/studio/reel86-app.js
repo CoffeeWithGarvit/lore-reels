@@ -1,0 +1,6 @@
+/* What the phone shows in reel86. Made by direct.py: change the plan, not this file. */
+(function (root) {
+  const DURATION = 23.53; if (typeof module !== 'undefined' && module.exports) { module.exports = { DURATION }; return; }
+  const g = new XMLHttpRequest(); g.open('GET', 'app.js', false); g.send(); (0, eval)(g.responseText + ';self.App = App');
+  root.REEL = App({"scenes": [{"at": 0, "screen": "home", "kind": "calm", "hour": 10, "date": "Monday, December 28", "pet": "Cappi · Young", "toGrow": 3, "bar": 0.5, "pages": [{"title": "Slow walk", "time": "Yesterday, 6:40 PM", "text": "Went the long way home. No reason."}, {"title": "The good soup", "time": "Mon, 7:15 PM", "text": "It was quite good soup."}, {"title": "Coffee with Sam", "time": "Sun, 11:05 AM", "text": "Two hours. Felt like ten minutes."}], "scroll": [[0, 700]]}, {"at": 3.75, "screen": "settings", "see": [[0, "Daily reminder"]], "time": [[0, "7:00 PM"], [5.46, "9:00 PM"]], "clock": {"at": 3.95, "done": 6.76, "times": [[0, "7:00 PM"], [4.86, "8:00 PM"], [5.36, "9:00 PM"]]}, "slide": 1}, {"at": 8.54, "screen": "phone", "clock": "9:00", "day": "Monday, December 28", "note": [9.14, "Lore", "Cappi saved you a spot. One line is plenty.", 9, 390], "slide": 1}]});
+})(typeof self !== 'undefined' ? self : this);

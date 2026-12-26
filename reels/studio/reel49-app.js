@@ -1,0 +1,6 @@
+/* What the phone shows in reel49. Made by direct.py: change the plan, not this file. */
+(function (root) {
+  const DURATION = 25.4; if (typeof module !== 'undefined' && module.exports) { module.exports = { DURATION }; return; }
+  const g = new XMLHttpRequest(); g.open('GET', 'app.js', false); g.send(); (0, eval)(g.responseText + ';self.App = App');
+  root.REEL = App({"scenes": [{"at": 0, "screen": "write", "title": [[6.16, 7.86, "Questions"]], "type": [[0.25, 1.46, "Do fish know they're wet? "], [1.46, 3.76, "Why is it called a building? "], [3.76, 4.99, "Did I reply?"], [8.66, 10.4, " Where do lost socks meet?"]], "label": [5.34, "Tangled"]}, {"at": 11.46, "screen": "home", "kind": "tangled", "hour": 23.5, "date": "Tuesday, December 29", "pet": "River · Whelp", "toGrow": 4, "bar": 0.4, "pages": [{"title": "Questions", "time": "Today, 3:07 AM", "text": "Do fish know they're wet? Why is it called a building? Did I reply? Where do lost socks meet?", "new": 11.86}, {"title": "More questions", "time": "Sun, 2:40 AM", "text": "Who names the paint colours?"}, {"title": "Just the one question", "time": "Fri, 1:15 AM", "text": "Soup?"}], "scroll": [[0, 1000]], "slide": 1}]});
+})(typeof self !== 'undefined' ? self : this);

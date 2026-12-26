@@ -1,0 +1,6 @@
+/* What the phone shows in reel68. Made by direct.py: change the plan, not this file. */
+(function (root) {
+  const DURATION = 25.43; if (typeof module !== 'undefined' && module.exports) { module.exports = { DURATION }; return; }
+  const g = new XMLHttpRequest(); g.open('GET', 'app.js', false); g.send(); (0, eval)(g.responseText + ';self.App = App');
+  root.REEL = App({"scenes": [{"at": 0, "screen": "write", "title": [[0.3, 1.51, "Can wait"]], "type": [[2.11, 2.76, "The washing up. "], [2.76, 3.26, "That email. "], [3.26, 4.34, "Tuesday."], [4.94, 6.28, "\nCan't wait: "], [6.68, 7.36, "toast."]], "label": [9.04, "Calm"]}, {"at": 12.83, "screen": "home", "kind": "calm", "hour": 8, "date": "Tuesday, December 29", "pet": "Cappi · Young", "toGrow": 3, "bar": 0.5, "pages": [{"title": "Can wait", "time": "Today, 7:42 AM", "text": "The washing up. That email. Tuesday. Can't wait: toast.", "new": 13.23}, {"title": "Slow walk", "time": "Yesterday, 6:40 PM", "text": "Went the long way home. No reason."}, {"title": "The good soup", "time": "Mon, 7:15 PM", "text": "It was quite good soup."}, {"title": "Coffee with Sam", "time": "Sun, 11:05 AM", "text": "Two hours. Felt like ten minutes."}], "scroll": [[0, 1000]], "slide": 1}]});
+})(typeof self !== 'undefined' ? self : this);

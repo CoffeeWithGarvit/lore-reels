@@ -1,0 +1,49 @@
+# Makes every reel in reels/batch.txt ("reel70 lore-reel-70-say-it-in-bold.mp4" a line), each on its own machine. Every video lands under Releases.
+name: make many reels
+on:
+  push: { paths: [reels/batch.txt] }
+  workflow_dispatch:
+permissions: { contents: read }
+defaults: { run: { shell: bash } }
+env: { PYTHONUTF8: "1" }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: { list: "${{ steps.p.outputs.list }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          tr -d '\r' < reels/batch.txt | grep . > list.txt; ! grep -vE '^reel[0-9]+ [a-z0-9-]+\.mp4$' list.txt
+          echo "list=$(jq -Rcn '[inputs|split(" ")|{reel:.[0],out:.[1]}]' < list.txt)" | tee -a "$GITHUB_OUTPUT"
+  reel:
+    needs: plan
+    name: ${{ matrix.r.reel }}
+    runs-on: windows-latest
+    timeout-minutes: 45
+    permissions: { contents: write }
+    strategy: { fail-fast: false, matrix: { r: "${{ fromJSON(needs.plan.outputs.list) }}" } }
+    env: { REEL: "${{ matrix.r.reel }}", OUT: "${{ matrix.r.out }}", GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: tools
+        run: |
+          pip install --quiet opencv-python-headless numpy imageio-ffmpeg; mkdir -p "$RUNNER_TEMP/bin"
+          cp "$(python -c "import imageio_ffmpeg as f; print(f.get_ffmpeg_exe().replace(chr(92), '/'))")" "$RUNNER_TEMP/bin/ffmpeg.exe"; echo "$RUNNER_TEMP\\bin" >> "$GITHUB_PATH"
+      - name: phone screen
+        run: |
+          cd reels/work; ffmpeg -v error -y -i "$REEL/talk.flac" "$REEL/talk.wav"; cd ../studio
+          node render.mjs "$REEL-app" video | tee log.txt; grep -q '^done' log.txt
+          ffmpeg -v error -y -framerate 30 -i "../work/$REEL-app/frames/%05d.jpg" -c:v libx264 -preset veryfast -crf 10 -g 15 -pix_fmt yuv420p "../work/$REEL/screen.mp4"; rm -rf "../work/$REEL-app/frames"
+      - name: phone in its room, and the sound
+        run: cd reels/studio; python phone3d.py plates; python duo_sound.py "$REEL" "../work/$REEL/mix.wav"
+      - name: pets
+        run: cd reels/studio; node render.mjs "$REEL" video | tee log.txt; grep -q '^done' log.txt
+      - name: finished video and checks
+        run: |
+          DUR=$(jq .dur "reels/studio/$REEL-shots.json"); cd "reels/work/$REEL"; N=$(python -c "print(int($DUR*30+.5))"); [ "$(ls frames | wc -l)" = "$N" ] || { echo "frames: $(ls frames | wc -l) of $N"; exit 1; }
+          ffmpeg -v error -y -framerate 30 -i frames/%05d.jpg -i mix.wav -af "loudnorm=I=-15:TP=-2:LRA=11,aresample=192000,alimiter=limit=0.72:level=disabled,aresample=48000" -c:v libx264 -preset medium -crf 18 -maxrate 6000k -bufsize 12000k -pix_fmt yuv420p -color_range tv -c:a aac -b:a 192k -ar 48000 -t "$DUR" -movflags +faststart "$OUT"
+          ffmpeg -hide_banner -i "$OUT" -af ebur128=peak=true -vf freezedetect=n=-60dB:d=0.4 -f null - 2>&1 | grep -E "^ +(I|Peak):|freeze" | tee checks.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          ffmpeg -v error -y -i "$OUT" -vf "fps=40/$DUR,scale=190:-1,tile=10x4" -frames:v 1 -update 1 check.jpg
+          for i in 1 2 3; do gh release delete "$REEL" --yes --cleanup-tag 2>/dev/null || true; gh release create "$REEL" "$OUT" checks.txt check.jpg --target "$GITHUB_SHA" --title "$OUT" --notes-file checks.txt && exit 0; sleep $((RANDOM % 20 + 5)); done; exit 1

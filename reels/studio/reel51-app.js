@@ -1,0 +1,6 @@
+/* What the phone shows in reel51. Made by direct.py: change the plan, not this file. */
+(function (root) {
+  const DURATION = 25.53; if (typeof module !== 'undefined' && module.exports) { module.exports = { DURATION }; return; }
+  const g = new XMLHttpRequest(); g.open('GET', 'app.js', false); g.send(); (0, eval)(g.responseText + ';self.App = App');
+  root.REEL = App({"scenes": [{"at": 0, "screen": "home", "kind": "blank", "hour": 17, "date": "Wednesday, December 30", "pet": "Pip · Floe", "toGrow": 4, "bar": 0.4, "pages": [{"title": "Tuesday", "time": "Tue, 8:10 PM", "text": "Came and went. Waved."}, {"title": "The big soup", "time": "Mon, 7:10 PM", "text": "Too much soup. Correct amount of soup."}, {"title": "Slow Sunday", "time": "Sun, 5:00 PM", "text": "The good kind."}, {"title": "Market day", "time": "Sat, 11:30 AM", "text": "Bought one plant. Fine, three."}, {"title": "Pizza, no reason", "time": "Fri, 8:45 PM", "text": "The reason was pizza."}, {"title": "Rain all day", "time": "Thu, 6:20 PM", "text": "The roof did its job."}, {"title": "Hello", "time": "Wed, 9:00 PM", "text": "First page. Hi."}], "scroll": [[0, 0], [3.78, 1000], [6.9, 1380], [9.26, 2300], [10.96, 3050]]}]});
+})(typeof self !== 'undefined' ? self : this);

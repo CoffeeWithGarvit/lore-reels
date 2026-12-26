@@ -1,0 +1,12 @@
+/* who? exactly. Made by direct.py: change the plan, not this file. */
+(function (root) {
+  const DURATION = 22.92; if (typeof module !== 'undefined' && module.exports) { module.exports = { DURATION }; return; }
+  const g = new XMLHttpRequest(); g.open('GET', 'duo.js', false); g.send(); (0, eval)(g.responseText + ';self.Duo = Duo');
+  root.REEL = Duo({ name: 'reel102', DURATION, title: ["who?", "exactly"], tag: 'a journaling app where your pet grows', free: 14.01, end: 14.06, land: 14.56, lore: 14.71, play: 17.96,
+    pills: [[0.4, 2.16, "who?"], [2.41, 3.13, "RIVER"], [3.38, 6.67, "just an owl"], [6.92, 10.22, "coming later to Lore"], [10.47, 12.41, "for tangled days"], [12.66, 13.81, "the messy bit"]], cards: [],
+    pets: [
+      { id: 'tumble', seed: 0, face: 1, beat: 6.5, tint: '#fbf1ea', hops: [[-1, -1, 's', 240, 1664, 5.1, 0], [0.3, 0.71, 's', 240, 1664, 5.1, 139], [1.43, 1.76, 's', 240, 1664, 5.1, 66], [1.88, 2.32, 's', 240, 1664, 5.1, 162], [2.98, 3.31, 's', 240, 1664, 5.1, 66], [3.43, 3.84, 's', 240, 1664, 5.1, 138], [4.61, 5.01, 's', 240, 1664, 5.1, 127], [6.52, 6.85, 's', 240, 1664, 5.1, 66], [6.97, 7.39, 's', 240, 1664, 5.1, 146], [7.61, 8.04, 's', 240, 1664, 5.1, 150], [10.37, 10.78, 's', 240, 1664, 5.1, 138], [11.51, 11.93, 's', 240, 1664, 5.1, 145], [12.61, 13.02, 's', 240, 1664, 5.1, 134], [14.08, 14.74, 's', 424, 908, 4.7, 330], [20.55, 20.91, 's', 424, 908, 4.7, 94]],
+        mood: [[0, 'curious'], [1.13, 'joyful'], [1.64, 'curious'], [3.24, 'proud'], [4.56, 'look'], [6.78, 'curious'], [7.56, 'calm'], [9.77, 'joyful'], [10.33, 'proud'], [11.46, 'look'], [12.56, 'curious'], [14.08, 'wave'], [15.26, 'proud'], [17.86, 'look'], [19.9, 'joyful'], [20.65, 'proud']], bursts: [] },
+      { id: 'river', seed: 2, face: -1, beat: 9.6, tint: '#e6faf3', hops: [[-1, -1, 's', 840, 1664, 5.2, 0], [0.62, 0.98, 's', 840, 1664, 5.2, 90], [1.1, 1.61, 's', 840, 1664, 5.2, 223], [2.16, 2.52, 's', 840, 1664, 5.2, 90], [2.64, 3.27, 's', 840, 1664, 5.2, 330, 1], [5.47, 5.83, 's', 840, 1664, 5.2, 90], [5.95, 6.44, 's', 840, 1664, 5.2, 206], [9.01, 9.55, 's', 840, 1664, 5.2, 252], [13.91, 14.27, 's', 840, 1664, 5.2, 90], [14.39, 15.05, 's', 656, 908, 4.7, 330], [19.21, 19.61, 's', 656, 908, 4.7, 130], [21.12, 21.48, 's', 656, 908, 4.7, 90]],
+        mood: [[0, 'curious'], [0.78, 'joyful'], [1.86, 'look'], [5.17, 'joyful'], [5.68, 'curious'], [13.61, 'look'], [14.08, 'wave'], [18.61, 'curious'], [20.82, 'look']], bursts: [] }] });
+})(typeof self !== 'undefined' ? self : this);

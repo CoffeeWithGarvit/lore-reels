@@ -1,0 +1,12 @@
+/* your whole day, three words. go.. Made by direct.py: change the plan, not this file. */
+(function (root) {
+  const DURATION = 31.49; if (typeof module !== 'undefined' && module.exports) { module.exports = { DURATION }; return; }
+  const g = new XMLHttpRequest(); g.open('GET', 'duo.js', false); g.send(); (0, eval)(g.responseText + ';self.Duo = Duo');
+  root.REEL = Duo({ name: 'reel32', DURATION, title: ["your whole day,", "three words. go."], tag: 'a journaling app where your pet grows', free: 20.23, end: 20.28, land: 20.78, lore: 20.93, play: 24.56,
+    pills: [[0.4, 2.49, "three words"], [2.74, 4.24, "luna · done"], [4.49, 9.63, "river's turn"], [9.88, 10.9, "it was a big day"], [11.15, 20.03, "still counts"]], cards: [],
+    pets: [
+      { id: 'river', seed: 0, face: 1, beat: 9.6, tint: '#e6faf3', hops: [[-1, -1, 's', 240, 1664, 5.2, 0], [0.3, 0.8, 's', 240, 1664, 5.2, 215], [1.81, 2.2, 's', 240, 1664, 5.2, 120], [4.39, 4.92, 's', 240, 1664, 5.2, 239], [5.51, 5.96, 's', 240, 1664, 5.2, 169], [7.61, 8.24, 's', 240, 1664, 5.2, 330, 1], [9.63, 9.99, 's', 240, 1664, 5.2, 90], [10.11, 10.63, 's', 240, 1664, 5.2, 236], [15.22, 15.71, 's', 240, 1664, 5.2, 203], [20.3, 20.96, 's', 424, 908, 4.7, 330], [25.85, 26.21, 's', 424, 908, 4.7, 90], [26.33, 26.73, 's', 424, 908, 4.7, 130], [27.21, 27.71, 's', 424, 908, 4.7, 220]],
+        mood: [[0, 'curious'], [1.76, 'proud'], [3.94, 'joyful'], [6.46, 'curious'], [6.96, 'proud'], [7.56, 'excited'], [9.33, 'curious'], [9.88, 'proud'], [14.77, 'look'], [19.93, 'joyful'], [25.55, 'look'], [26.11, 'proud'], [27.16, 'excited'], [27.76, 'joyful']], bursts: [] },
+      { id: 'luna', seed: 2, face: -1, beat: 5.2, tint: '#fbf8ff', hops: [[-1, -1, 's', 840, 1664, 5.1, 0], [2.64, 3.04, 's', 840, 1664, 5.1, 124], [3.26, 3.66, 's', 840, 1664, 5.1, 127], [8.73, 9.12, 's', 840, 1664, 5.1, 121], [11.05, 11.37, 's', 840, 1664, 5.1, 57], [11.49, 11.88, 's', 840, 1664, 5.1, 114], [17.36, 17.77, 's', 840, 1664, 5.1, 138], [20.3, 20.96, 's', 656, 908, 4.7, 330], [24.51, 24.86, 's', 656, 908, 4.7, 84], [28.14, 28.46, 's', 656, 908, 4.7, 57], [28.59, 28.94, 's', 656, 908, 4.7, 80]],
+        mood: [[0, 'curious'], [2.6, 'look'], [3.21, 'calm'], [3.86, 'shy'], [8.08, 'look'], [8.69, 'comfort'], [10.75, 'joyful'], [11.36, 'look'], [14.06, 'calm'], [16.71, 'curious'], [17.46, 'sleepy'], [20.3, 'wave'], [21.76, 'calm'], [24.46, 'shy'], [27.84, 'curious'], [28.69, 'look']], bursts: [] }] });
+})(typeof self !== 'undefined' ? self : this);

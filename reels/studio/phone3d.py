@@ -48,9 +48,10 @@ def work(ns):                                                                  #
     for n in ns:
         t = n / FPS; i = shot(t); s = SHOTS[i]; key = s[2]; a, dy = geom(t); sec = float(np.interp(t, *zip(*s[3]))); fr = int(sec * 30 + .001)
         if last.get("k") != (key, fr, i in FLAT):
+            still = f"{D}/{key.replace('/screen', '-app')}/stills/{fr:05d}.jpg" if os.environ.get("QUICK") else ""
             c = caps.setdefault(key, cv2.VideoCapture(f"{D}/{key}.mp4" if "/" in key else f"{D}/day/{key}.mp4"))
-            if int(c.get(cv2.CAP_PROP_POS_FRAMES)) != fr: c.set(cv2.CAP_PROP_POS_FRAMES, fr)
-            ok, f = c.read(); assert ok, (key, fr); full[B:-B, B:-B] = empty(f) if i in FLAT else f; tex = cv2.blendLinear(body, full, inv, I); cv2.circle(tex, (w // 2, B + 46), 17, (12, 10, 10), -1, cv2.LINE_AA)
+            if not still and int(c.get(cv2.CAP_PROP_POS_FRAMES)) != fr: c.set(cv2.CAP_PROP_POS_FRAMES, fr)
+            ok, f = (True, cv2.imread(still)) if still else c.read(); assert ok and f is not None, (key, fr); full[B:-B, B:-B] = empty(f) if i in FLAT else f; tex = cv2.blendLinear(body, full, inv, I); cv2.circle(tex, (w // 2, B + 46), 17, (12, 10, 10), -1, cv2.LINE_AA)
             last = {"k": (key, fr, i in FLAT), "tex": cv2.GaussianBlur(cv2.add(tex, shine), (0, 0), .55)}
         k = 1 + .05 * (t - s[0]) / 6; R = np.float32([[k, 0, (W - 1240 * k) / 2 + np.sin(t * .5) * 12 + a[3] * 2.5], [0, k, (H - 2204 * k) / 2 + np.cos(t * .4) * 10 + dy * .28]]); img = cv2.warpAffine(room(s[1]), R, (W, H), borderMode=cv2.BORDER_REFLECT)
         sh = cv2.GaussianBlur(cv2.warpPerspective(M8, Q @ homog(a, dy + 46) @ T, (W // 4, H // 4)), (0, 0), 15); sh = 1 - .42 * f255 * cv2.resize(sh, (W, H)).astype(np.float32); img = cv2.blendLinear(img, np.zeros_like(img), sh, 1 - sh)
@@ -60,7 +61,7 @@ def work(ns):                                                                  #
         cv2.imwrite(f"{O}/{n:05d}.jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 95])
     return len(ns)
 if __name__ == "__main__":
-    N = int(DUR * FPS); os.makedirs(O, exist_ok=True); json.dump([[round(float(v), 7) for v in homog(*geom(n / FPS)).ravel()] for n in range(N)], open(f"{D}/{NAME}/geo.json", "w"))
+    N = int(DUR * FPS + .5); os.makedirs(O, exist_ok=True); json.dump([[round(float(v), 7) for v in homog(*geom(n / FPS)).ravel()] for n in range(N)], open(f"{D}/{NAME}/geo.json", "w"))
     A = sys.argv[2] if len(sys.argv) > 2 else ""
     if A == "geo": sys.exit(print(N, "frames placed"))                          # only where the phone is; the pictures come from elsewhere
     if "/" in A: i, n = map(int, A.split("/")); ns = list(range(N * i // n, N * (i + 1) // n))      # part i of n

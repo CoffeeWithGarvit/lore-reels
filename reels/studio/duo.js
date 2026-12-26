@@ -2,7 +2,7 @@
 function Duo(C) {
   const { clamp, lerp, ease, part, out, spring, rnd, pet, putPet, round, TAU } = Stage, E = PetEngine, S = Math.sin, DURATION = C.DURATION, E0 = C.end;
   // Mango, the little cat from pet-lab/server-example: not in the app yet, so only ever shown as an egg that isn't ready
-  E.PETS.mango ??= { id: 'bright_002', name: 'Mango', mood: 'Bright', kind: 'Sun cat', head: { rx: 18.5, ry: 14.5, k: 1.2, y: 30 }, body: { rx: 10.5, ry: 9, belly: 'chest' }, ears: 'cat', tail: 'bushy', face: 'soft', mark: 'sun', symbol: 'sun', ground: 'sun', element: 'spark', wear: ['garland'], mythic: ['halo'], arms: 'paw', colors: { fur: '#f7bf6a', light: '#fff6e3', dark: '#7d4a24', inner: '#ffb7a0', accent: '#ff8f6b', glow: '#ffd877', shell: '#ffd9a3', iris: '#4f8a5b' }, stages: ['Egg'] };
+  { const g = new XMLHttpRequest(); g.open('GET', 'newpets.js', false); g.send(); (0, eval)(g.responseText); Object.assign(E.PETS, self.NEWPETS); }
   // the pigeon from reel 8: a passer-by, not a Lore pet
   E.PETS.pigeon ??= { ...E.PETS.pebble, id: 'passerby', name: 'Pigeon', kind: 'Pigeon', wear: [], mythic: [], colors: { ...E.PETS.pebble.colors, fur: '#8b94a8', light: '#cfd4de', dark: '#3d4356', inner: '#6fae9c', accent: '#8fc7b4', iris: '#d9713a' } };
   const load = f => { const g = new XMLHttpRequest(); g.open('GET', f, false); g.send(); return JSON.parse(g.responseText); };
@@ -23,7 +23,8 @@ function Duo(C) {
     if (m === 'look') { p.eye = 'open'; p.arm = .1 + q * .6 * Math.max(0, S(now * 3.4)); p.hx = (p.hx || 0) + me.face * 1.4; } if (m === 'wave' || m === 'curious') p.eye = 'open'; if (m === 'curious') { p.tilt = S(now * 1.9 + f) * .15; p.hx = S(now * 1.9 + f) * 1.6; }
     if (((now + f * 1.7) % 2.7) < .13) p.eye = p.eye === 'open' ? 'shut' : p.eye; return p; } };
   // ---- small pixel things ----
-  const COL = { p: '#ff6f8f', P: '#ffd0da', g: '#7fb84e', G: '#4d8a34', y: '#ffe27a', w: '#fffdf2', L: '#c4e88a', n: '#8a5a34', N: '#b07a4a' };
+  const COL = { p: '#ff6f8f', P: '#ffd0da', g: '#7fb84e', G: '#4d8a34', y: '#ffe27a', w: '#fffdf2', L: '#c4e88a', n: '#8a5a34', N: '#b07a4a', b: '#7fb2e0', B: '#5b8fc4', k: '#3b2c25', o: '#f08a3c' };
+  const SOCK = ['...kkkkkk....', '..kbbbbbbkk..', '..kbyybbbbbk.', '.kboyybbyybbk', '.kbbyyybyyobk', '.kbbbbbkkbbk.', '.kbyybbBkkk..', '.kbyyobBk....', 'kwwwwwwwwk...', 'kwwwwwwwwk...', '.kkkkkkkk....'];
   const SPROUT = ['gg.....gg', 'gLg...gLg', '.gLg.gLg.', '..gGgGg..', '...GGG...', '....G....', '....G....', '..nNnNn..', '...nnn...'], HEART = ['.pp.pp.', 'pPppppp', 'pPppppp', 'ppppppp', '.ppppp.', '..ppp..', '...p...'], LEAF = ['..gg', '.ggg', 'gGg.', 'Gg..'], STAR = ['...y...', '...y...', '..ywy..', 'yywwwyy', '..ywy..', '...y...', '...y...'], DUST = ['.ww.', 'wwww', 'wwww', '.ww.'];
   function sprite(x, art, cx, cy, u, rot = 0, a = 1) { if (a <= 0) return; const w = art[0].length; x.save(); x.globalAlpha *= a; x.translate(cx, cy); x.rotate(rot); art.forEach((r, j) => [...r].forEach((c, i) => { if (c !== '.') { x.fillStyle = COL[c]; x.fillRect((i - w / 2) * u, (j - art.length / 2) * u, u + .6, u + .6); } })); x.restore(); }
   function burst(x, t, at, cx, cy, n, art, far = 230) { const k = (t - at) / 1.05; if (k <= 0 || k >= 1) return; const e = out(k); for (let i = 0; i < n; i++) { const a = i / n * TAU + rnd(i + at) * .6, d = far * (.55 + rnd(i + 4) * .6) * (.5 + .5 * e); sprite(x, art[i % art.length], cx + Math.cos(a) * d, cy + S(a) * d * .8 + k * k * 110, 4 + rnd(i + 2) * 3.4, S(t * 4 + i) * .5, Math.min(k * 9, 1 - ease(part(k, .5, 1)))); } }
@@ -35,7 +36,7 @@ function Duo(C) {
     const talk = w.air ? 0 : Math.abs(S(t * P.beat)) * 15 * clamp(q * 1.5 - .35), flip = w.air && w.roll ? -TAU * ease(w.k) * (w.dir || 1) : 0, lean = w.air ? w.dir * .16 * (1 - w.k * .9) : S(t * 1.4 + P.seed) * .018 + S(t * 3.7 + P.seed) * .02 * q, y = w.y - w.up - talk, s = clamp(1 - (w.up + talk) / 620, .3, 1);
     x.fillStyle = `rgba(28,24,20,${.30 * s})`; x.beginPath(); x.ellipse(w.x, w.y + 1, 19 * w.u * s * pop, 3 * w.u * s, 0, 0, TAU); x.fill();
     for (const h of P.hops.slice(1)) { const k = (t - h[1]) / .45; if (k <= 0 || k >= 1) continue; const p = spot(h, t); for (const d of [-1, 1]) for (let i = 0; i < 2; i++) sprite(x, DUST, p[0] + d * (70 + (60 + i * 34) * out(k)), p[1] - 8 - i * 20 * k, 6 - i * 1.6, 0, .8 * (1 - k)); }
-    const stage = P.stages ? P.stages.findLast(s => s[0] <= t)[1] : 3, c = pet(P.id, stage, t, P.mood, P.id); x.save(); if (flip) { x.translate(w.x, y - 26 * w.u); x.rotate(flip); x.translate(-w.x, -(y - 26 * w.u)); } putPet(x, c, w.x, y, w.u, { sx: (2 - sq) * pop, sy: sq * pop, rot: lean }); x.restore();
+    const stage = P.stages ? P.stages.findLast(s => s[0] <= t)[1] : 3, c = pet(P.id, stage, t, P.mood, P.id); x.save(); if (flip) { x.translate(w.x, y - 26 * w.u); x.rotate(flip); x.translate(-w.x, -(y - 26 * w.u)); } putPet(x, c, w.x, y, w.u, { sx: (2 - sq) * pop, sy: sq * pop, rot: lean }); if (P.sock) { x.save(); x.translate(w.x, y); x.rotate(lean); x.scale((2 - sq) * pop, sq * pop); sprite(x, SOCK, P.sock[0] * w.u, -P.sock[1] * w.u, w.u * 1.45, S(t * 2.3) * .03); x.restore(); } x.restore();
     for (const [at, n, art, far] of P.bursts || []) burst(x, t, at, w.x, y - 30 * w.u, n, art.map(a => ART[a]), far); return { ...w, y, top: y - (P.stages && stage < 3 ? 46 : 54) * w.u * pop };
   }
   /** The mood card gives under their feet, and glows. */
