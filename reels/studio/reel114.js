@@ -1,0 +1,12 @@
+/* the museum of your week. Made by direct.py: change the plan, not this file. */
+(function (root) {
+  const DURATION = 28.57; if (typeof module !== 'undefined' && module.exports) { module.exports = { DURATION }; return; }
+  const g = new XMLHttpRequest(); g.open('GET', 'duo.js', false); g.send(); (0, eval)(g.responseText + ';self.Duo = Duo');
+  root.REEL = Duo({ name: 'reel114', DURATION, title: ["the museum", "of your week"], tag: 'a journaling app where your pet grows', free: 18.65, end: 18.7, land: 19.2, lore: 19.35, play: 22.76,
+    pills: [[0.4, 4.19, "please, no running"], [4.44, 8.0, "exhibit one · toast"], [8.25, 11.89, "exhibit two · sun"], [12.14, 14.23, "exhibit three · a pigeon"], [14.48, 16.77, "photos on your page"], [17.02, 18.45, "words next to them"]], cards: [],
+    pets: [
+      { id: 'luna', seed: 0, face: 1, beat: 5.2, tint: '#fbf8ff', hops: [[-1, -1, 's', 240, 1664, 5.1, 0], [0.3, 0.7, 's', 240, 1664, 5.1, 123], [4.34, 4.75, 's', 240, 1664, 5.1, 137], [7.8, 8.12, 's', 240, 1664, 5.1, 57], [8.24, 8.65, 's', 240, 1664, 5.1, 133], [11.69, 12.01, 's', 240, 1664, 5.1, 57], [12.13, 12.53, 's', 240, 1664, 5.1, 127], [13.01, 13.4, 's', 240, 1664, 5.1, 116], [16.92, 17.31, 's', 240, 1664, 5.1, 118], [18.72, 19.38, 's', 424, 908, 4.7, 330], [24.3, 24.65, 's', 424, 908, 4.7, 80], [26.77, 27.09, 's', 424, 908, 4.7, 57]],
+        mood: [[0, 'curious'], [3.69, 'joyful'], [4.44, 'proud'], [7.5, 'curious'], [8.11, 'look'], [8.86, 'calm'], [11.39, 'look'], [16.27, 'joyful'], [16.88, 'look'], [18.72, 'wave'], [23.6, 'curious'], [24.4, 'calm'], [26.47, 'look']], bursts: [] },
+      { id: 'solara', seed: 2, face: -1, beat: 9.0, tint: '#fff8e2', hops: [[-1, -1, 's', 840, 1664, 5.2, 0], [2.28, 2.64, 's', 840, 1664, 5.2, 90], [2.76, 3.3, 's', 840, 1664, 5.2, 252], [6.5, 7.13, 's', 840, 1664, 5.2, 330, 1], [10.51, 11.05, 's', 840, 1664, 5.2, 254], [14.38, 14.87, 's', 840, 1664, 5.2, 208], [18.6, 18.96, 's', 840, 1664, 5.2, 90], [19.08, 19.74, 's', 656, 908, 4.7, 330], [20.11, 20.55, 's', 656, 908, 4.7, 162], [22.71, 23.22, 's', 656, 908, 4.7, 224], [26.15, 26.55, 's', 656, 908, 4.7, 130]],
+        mood: [[0, 'curious'], [2.44, 'joyful'], [2.96, 'curious'], [6.05, 'look'], [10.01, 'joyful'], [10.47, 'excited'], [13.88, 'curious'], [18.3, 'look'], [18.91, 'excited'], [20.06, 'love'], [22.66, 'excited'], [25.6, 'joyful']], bursts: [] }] });
+})(typeof self !== 'undefined' ? self : this);

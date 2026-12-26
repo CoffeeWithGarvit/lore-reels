@@ -1,0 +1,6 @@
+/* What the phone shows in reel109. Made by direct.py: change the plan, not this file. */
+(function (root) {
+  const DURATION = 27.72; if (typeof module !== 'undefined' && module.exports) { module.exports = { DURATION }; return; }
+  const g = new XMLHttpRequest(); g.open('GET', 'app.js', false); g.send(); (0, eval)(g.responseText + ';self.App = App');
+  root.REEL = App({"scenes": [{"at": 0, "screen": "home", "kind": "bright", "hour": 11, "date": "Wednesday, December 30", "pet": "Solara · Cub", "toGrow": 3, "bar": 0.5, "pages": [{"title": "The phone call", "time": "Today, 10:40 AM", "text": "Dentist. Rang them. Said my own name correctly."}, {"title": "Clean desk", "time": "Yesterday, 9:15 AM", "text": "Found the desk. It's brown."}, {"title": "Early sun", "time": "Mon, 7:50 AM", "text": "Kitchen floor, warm feet."}], "scroll": [[0, 700]]}, {"at": 6.72, "screen": "write", "title": [[9.76, 10.46, "Two wins"]], "type": [[10.61, 12.36, "Rang the dentist."], [13.49, 15.17, " Found the end of the tape."]], "tpl": {"open": 8.06, "tap": 9.56, "names": [["Win of the day", "One good thing", 1], ["Gratitude", "Three good things"], ["Morning pages", "How I woke up"]]}, "below": [9.56, "\n# Why it counts\n\n# Who gets a thank you"], "label": [16.89, "Bright"], "slide": 1}]});
+})(typeof self !== 'undefined' ? self : this);
