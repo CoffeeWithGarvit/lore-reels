@@ -1,5 +1,6 @@
-reel100 lore-reel-100-a-cat-came-to-look.mp4
-reel38 lore-reel-38-the-pigeon-from-the-stairs.mp4
-reel49 lore-reel-49-3am-otter-thoughts.mp4
-reel76 lore-reel-76-oops-the-bus.mp4
-reel92 lore-reel-92-too-good-to-keep.mp4
+reel117 lore-reel-117-three-pages-one-pet.mp4
+reel118 lore-reel-118-the-numbers-are-in.mp4
+reel119 lore-reel-119-a-question-on-your-phone.mp4
+reel120 lore-reel-120-no-photos-please.mp4
+reel121 lore-reel-121-how-do-pets-grow-faster.mp4
+reel3 lore-reel-4-someone-picked-up-your-phone.mp4
