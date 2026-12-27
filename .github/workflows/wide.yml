@@ -1,0 +1,63 @@
+# Makes the two wide promo videos. The film is cut in chunks, each on its own machine; one last machine joins them and adds the sound. Videos land under Releases as "promo".
+name: make the wide promo
+on:
+  push: { paths: [reels/wide.txt] }
+  workflow_dispatch:
+permissions: { contents: read }
+defaults: { run: { shell: bash } }
+env: { PYTHONUTF8: "1", APP: reel123 }
+jobs:
+  chunk:
+    name: ${{ matrix.c.film }} ${{ matrix.c.a }}-${{ matrix.c.b }} s
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        c:
+          - { n: 1, a: 0, b: 8, film: promo }
+          - { n: 2, a: 8, b: 16, film: promo }
+          - { n: 3, a: 16, b: 24, film: promo }
+          - { n: 4, a: 24, b: 32, film: promo }
+          - { n: 5, a: 32, b: 40, film: promo }
+          - { n: 6, a: 40, b: 48, film: promo }
+          - { n: 7, a: 48, b: 56.5, film: promo }
+          - { n: 8, a: 56.5, b: 68.6667, film: promo }
+          - { n: 9, a: 56.5, b: 68.6667, film: promoplay }
+    env: { A: "${{ matrix.c.a }}", B: "${{ matrix.c.b }}", N: "${{ matrix.c.n }}", FILM: "${{ matrix.c.film }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: tools
+        run: |
+          pip install --quiet opencv-python-headless numpy imageio-ffmpeg; mkdir -p "$RUNNER_TEMP/bin"
+          cp "$(python -c "import imageio_ffmpeg as f; print(f.get_ffmpeg_exe().replace(chr(92), '/'))")" "$RUNNER_TEMP/bin/ffmpeg.exe"; echo "$RUNNER_TEMP\\bin" >> "$GITHUB_PATH"
+      - name: phone screen
+        run: cd reels/studio; node render.mjs "$APP-app" video "$A-$B" | tee log.txt; grep -q '^done' log.txt; mv "../work/$APP-app/frames" "../work/$APP-app/stills"
+      - name: phone in its room
+        run: cd reels/studio; QUICK=1 python wide3d.py plates "$(python -c "print(','.join(f'{n/30:.5f}' for n in range(round($A*30), round($B*30))))")"
+      - name: pets
+        run: |
+          cd reels/studio; node render.mjs "$FILM" video "$A-$B" | tee log.txt; grep -q '^done' log.txt; cd "../work/$FILM"
+          F=$(python -c "print(round($A*30))"); W=$(python -c "print(round($B*30)-round($A*30))"); [ "$(ls frames | wc -l)" = "$W" ] || { echo "frames: $(ls frames | wc -l) of $W"; exit 1; }
+          mkdir -p "$GITHUB_WORKSPACE/out"; ffmpeg -v error -y -framerate 30 -start_number "$F" -i frames/%05d.jpg -c:v libx264 -preset medium -crf 17 -maxrate 12000k -bufsize 24000k -pix_fmt yuv420p -color_range tv -flags +cgop "$GITHUB_WORKSPACE/out/$FILM-$N.mp4"
+      - uses: actions/upload-artifact@v4
+        with: { name: "part-${{ matrix.c.n }}", path: out, retention-days: 3 }
+  join:
+    needs: chunk
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions: { contents: write }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: parts, merge-multiple: true }
+      - name: join, sound and checks
+        run: |
+          pip install --quiet numpy imageio-ffmpeg; mkdir -p "$RUNNER_TEMP/bin"; cp "$(python -c "import imageio_ffmpeg as f; print(f.get_ffmpeg_exe().replace(chr(92), '/'))")" "$RUNNER_TEMP/bin/ffmpeg.exe"; export PATH="$(cygpath "$RUNNER_TEMP")/bin:$PATH"
+          DUR=$(jq .dur reels/studio/promo-shots.json | tr -d '\r')
+          one() { ( cd reels/work; ffmpeg -v error -y -i $1/talk.flac $1/talk.wav; cd ../studio; python duo_sound.py $1 ../work/$1/mix.wav ); for i in 1 2 3 4 5 6 7; do echo "file 'parts/promo-$i.mp4'"; done > $1.txt; echo "file 'parts/$3'" >> $1.txt
+            ffmpeg -v error -y -f concat -safe 0 -i $1.txt -i reels/work/$1/mix.wav -map 0:v -map 1:a -af "loudnorm=I=-15:TP=-2:LRA=11,aresample=192000,alimiter=limit=0.72:level=disabled,aresample=48000" -c:v copy -c:a aac -b:a 256k -ar 48000 -t "$DUR" -movflags +faststart "$2"
+            { echo "$2"; ffmpeg -hide_banner -i "$2" -af ebur128=peak=true -vf freezedetect=n=-60dB:d=0.4 -f null - 2>&1 | grep -E "^ +(I|Peak):|freeze|^frame=|Duration" | tr '\r' '\n' | tail -8; } | tee -a checks.txt; }
+          one promo lore-promo-youtube-wide.mp4 promo-8.mp4; one promoplay lore-promo-play-store-wide.mp4 promoplay-9.mp4
+          gh release delete promo --yes --cleanup-tag 2>/dev/null || true; gh release create promo lore-promo-*.mp4 checks.txt --target "$GITHUB_SHA" --title "Lore promo, wide" --notes-file checks.txt
